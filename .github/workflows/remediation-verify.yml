@@ -104,7 +104,15 @@ jobs:
           python3 - <<'PY'
           import json, re, sys
           pkg = json.load(open("superset-frontend/package.json"))
-          spec = (pkg.get("dependencies", {}) | pkg.get("devDependencies", {})).get("dompurify", "")
+          # dompurify may be pinned in any of these sections (Superset pins the
+          # patched version under `overrides`, not `dependencies`).
+          spec = ""
+          for sec in ("dependencies", "devDependencies", "peerDependencies", "overrides", "resolutions"):
+              v = pkg.get(sec, {})
+              if isinstance(v, dict) and v.get("dompurify"):
+                  spec = v["dompurify"]
+                  print(f"dompurify found under '{sec}': {spec}")
+                  break
           m = re.search(r"(\d+)\.(\d+)\.(\d+)", spec or "")
           if not m:
               sys.exit(f"dompurify not found or unparseable: {spec!r}")
