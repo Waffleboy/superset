@@ -46,7 +46,6 @@ def cum(
     """
     columns = columns or {}
     df_cum = df.loc[:, columns.keys()]
-    df_cum = df_cum.fillna(0)
     operation = "cum" + operator
     if operation not in ALLOWLIST_CUMULATIVE_FUNCTIONS or not hasattr(
         df_cum, operation
@@ -54,5 +53,10 @@ def cum(
         raise InvalidPostProcessingError(
             _("Invalid cumulative operator: %(operator)s", operator=operator)
         )
+    if operator == "sum":
+        # zero is the identity for addition, so gaps can be treated as no-ops and
+        # the running total carries across them; for min/max/prod zero is not
+        # neutral and filling would corrupt the series, so gaps stay as NaN
+        df_cum = df_cum.fillna(0)
     df_cum = _append_columns(df, getattr(df_cum, operation)(), columns)
     return df_cum
