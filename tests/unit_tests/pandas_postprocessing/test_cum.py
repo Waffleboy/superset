@@ -91,6 +91,40 @@ def test_cum_with_gap():
     assert series_to_list(post_df["y2"]) == [1.0, 3.0, 3.0, 7.0]
 
 
+def test_cum_with_gap_min_max_prod():
+    # gaps must not be filled with zero for non-additive operators
+    post_df = pp.cum(
+        df=timeseries_with_gap_df,
+        columns={"y": "y2"},
+        operator="min",
+    )
+    assert series_to_list(post_df["y2"]) == [1.0, 1.0, None, 1.0]
+
+    post_df = pp.cum(
+        df=timeseries_with_gap_df,
+        columns={"y": "y2"},
+        operator="max",
+    )
+    assert series_to_list(post_df["y2"]) == [1.0, 2.0, None, 4.0]
+
+    post_df = pp.cum(
+        df=timeseries_with_gap_df,
+        columns={"y": "y2"},
+        operator="prod",
+    )
+    assert series_to_list(post_df["y2"]) == [1.0, 2.0, None, 8.0]
+
+    descending_with_gap_df = pd.DataFrame(
+        {"label": ["x", "y", "z", "q"], "y": [3.0, None, 2.0, 5.0]}
+    )
+    post_df = pp.cum(
+        df=descending_with_gap_df,
+        columns={"y": "y2"},
+        operator="min",
+    )
+    assert series_to_list(post_df["y2"]) == [3.0, None, 2.0, 2.0]
+
+
 def test_cum_after_pivot_with_single_metric():
     pivot_df = pp.pivot(
         df=single_metric_df,
