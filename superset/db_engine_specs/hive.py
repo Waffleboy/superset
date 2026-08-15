@@ -516,7 +516,7 @@ class HiveEngineSpec(PrestoEngineSpec):
         return BaseEngineSpec._get_fields(cols)  # pylint: disable=protected-access
 
     @classmethod
-    def latest_sub_partition(  # type: ignore
+    def latest_sub_partition(  # type: ignore[empty-body, override]
         cls,
         database: Database,
         table: Table,
@@ -601,12 +601,12 @@ class HiveEngineSpec(PrestoEngineSpec):
         return url, engine_kwargs
 
     @staticmethod
-    def execute(  # type: ignore
-        cursor,
+    def execute(  # type: ignore[override]
+        cursor: Any,
         query: str,
         database: Database,
         async_: bool = False,
-    ):  # pylint: disable=arguments-differ
+    ) -> Any:  # pylint: disable=arguments-differ
         kwargs = {"async": async_}
         cursor.execute(query, **kwargs)
 
