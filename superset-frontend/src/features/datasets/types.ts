@@ -49,6 +49,7 @@ type MetricObject = {
   metric_type: string;
   d3format?: string;
   currency?: Currency;
+  extra?: string;
   warning_text?: string;
   certified_by?: string;
   certification_details?: string;

@@ -364,6 +364,34 @@ test('properly renders the metric information', async () => {
   expect(certifiedBy).toHaveValue('someone');
 });
 
+test('renders the metric warning when the datasource only exposes warning_markdown', async () => {
+  // Explore hydrates its datasource from the chart payload, which exposes
+  // `warning_markdown` on the metric but omits the raw `extra` JSON.
+  const testProps = createProps();
+  const [metric] = testProps.datasource.metrics;
+  await asyncRender({
+    ...testProps,
+    datasource: {
+      ...testProps.datasource,
+      metrics: [
+        {
+          ...metric,
+          extra: undefined,
+          warning_markdown: 'Use with caution',
+        },
+      ],
+    },
+  });
+
+  const metricButton = screen.getByTestId('collection-tab-Metrics');
+  await userEvent.click(metricButton);
+
+  const warningIcon = await screen.findByRole('img', { name: /warning/i });
+  await userEvent.hover(warningIcon);
+
+  expect(await screen.findByText('Use with caution')).toBeInTheDocument();
+});
+
 test('properly updates the metric information', async () => {
   await asyncRender(createProps());
 
