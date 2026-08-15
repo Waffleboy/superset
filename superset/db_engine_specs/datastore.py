@@ -320,7 +320,7 @@ class DatastoreEngineSpec(BaseEngineSpec):  # pylint: disable=too-many-public-me
         data = super().fetch_data(cursor, limit)
         # Support google.cloud.datastore Row type which has a values() method
         if data and hasattr(data[0], "values"):
-            data = [r.values() for r in data]  # type: ignore
+            data = [r.values() for r in data]  # type: ignore[attr-defined]
         return data
 
     @classmethod

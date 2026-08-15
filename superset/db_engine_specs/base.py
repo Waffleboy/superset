@@ -122,7 +122,7 @@ GenericDBException = Exception
 def convert_inspector_columns(cols: list[SQLAColumnType]) -> list[ResultSetColumnType]:
     result_set_columns: list[ResultSetColumnType] = []
     for col in cols:
-        result_set_columns.append({"column_name": col.get("name"), **col})  # type: ignore
+        result_set_columns.append({"column_name": col.get("name"), **col})  # type: ignore[typeddict-item]
     return result_set_columns
 
 
@@ -2904,7 +2904,7 @@ class BasicParametersMixin:
         # False) is required here since this URI is stored/used to actually
         # connect, not just displayed.
         return URL.create(
-            f"{cls.engine}+{cls.default_driver}".rstrip("+"),  # type: ignore
+            f"{cls.engine}+{cls.default_driver}".rstrip("+"),  # type: ignore[attr-defined]
             username=parameters.get("username"),
             password=parameters.get("password"),
             host=parameters["host"],

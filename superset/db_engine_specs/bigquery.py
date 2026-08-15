@@ -493,7 +493,7 @@ class BigQueryEngineSpec(BaseEngineSpec):  # pylint: disable=too-many-public-met
             # Fallback to parent implementation
             data = super().fetch_data(cursor, limit)
             if data and type(data[0]).__name__ == "Row":
-                data = [r.values() for r in data]  # type: ignore
+                data = [r.values() for r in data]  # type: ignore[attr-defined]
             if has_request_context():
                 g.bq_memory_limited = False
                 g.bq_memory_limited_row_count = len(data) if data else 0

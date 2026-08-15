@@ -96,7 +96,7 @@ class OceanBaseEngineSpec(MySQLEngineSpec):
         "connection_string": "oceanbase://{username}:{password}@{host}:{port}/{database}",
     }
 
-    column_type_mappings = (  # type: ignore
+    column_type_mappings = (  # type: ignore[assignment]
         (
             re.compile(r"^tinyint", re.IGNORECASE),
             types.SMALLINT(),

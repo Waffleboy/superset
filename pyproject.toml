@@ -411,6 +411,7 @@ select = [
     "G",
     "I",
     "N",
+    "PGH003",
     "PT",
     "Q",
     "S",
@@ -439,7 +440,7 @@ dummy-variable-rgx = "^(_+|(_+[a-zA-Z0-9_]*[a-zA-Z0-9]+?))$"
 [tool.ruff.lint.per-file-ignores]
 "superset/mcp_service/app.py" = ["S608", "E501"]  # LLM instruction text: SQL examples (S608) and long lines in multiline string (E501)
 "superset/mcp_service/*/tool/list_*.py" = ["E501"]  # LLM docstring examples show full request shapes which exceed line length
-"scripts/*" = ["TID251"]
+"scripts/*" = ["TID251", "PGH003"]
 "setup.py" = ["TID251"]
 "superset/config.py" = ["TID251"]
 "superset/cli/update.py" = ["TID251"]
@@ -449,6 +450,36 @@ dummy-variable-rgx = "^(_+|(_+[a-zA-Z0-9_]*[a-zA-Z0-9]+?))$"
 "superset/utils/json.py" = ["TID251"]
 "docker/*" = ["I"]  # Docker config files have non-standard imports that vary by environment
 "superset/db_engine_specs/lib.py" = ["E501"]  # Database config file with long description strings
+
+# PGH003 (blanket `# type: ignore`) is enforced repo-wide. The paths below are
+# grandfathered in and are being cleaned one package at a time: drop the blanket
+# ignores, read the errors mypy was masking, re-add `# type: ignore[code]` only
+# where needed, then delete the entry here. `superset/db_engine_specs` is done.
+"RELEASING/changelog.py" = ["PGH003"]
+"superset/app.py" = ["PGH003"]
+"superset/async_events/*" = ["PGH003"]
+"superset/commands/**" = ["PGH003"]
+"superset/common/*" = ["PGH003"]
+"superset/connectors/**" = ["PGH003"]
+"superset/daos/*" = ["PGH003"]
+"superset/databases/**" = ["PGH003"]
+"superset/errors.py" = ["PGH003"]
+"superset/examples/*" = ["PGH003"]
+"superset/extensions/*" = ["PGH003"]
+"superset/initialization/*" = ["PGH003"]
+"superset/jinja_context.py" = ["PGH003"]
+"superset/mcp_service/**" = ["PGH003"]
+"superset/migrations/**" = ["PGH003"]
+"superset/models/*" = ["PGH003"]
+"superset/reports/**" = ["PGH003"]
+"superset/security/*" = ["PGH003"]
+"superset/semantic_layers/**" = ["PGH003"]
+"superset/sql/**" = ["PGH003"]
+"superset/sql_lab.py" = ["PGH003"]
+"superset/sqllab/**" = ["PGH003"]
+"superset/utils/**" = ["PGH003"]
+"superset/views/**" = ["PGH003"]
+"tests/**" = ["PGH003"]
 
 [tool.ruff.lint.isort]
 case-sensitive = false

@@ -187,7 +187,7 @@ class StarRocksEngineSpec(MySQLEngineSpec):
         ],
     }
 
-    column_type_mappings = (  # type: ignore
+    column_type_mappings = (  # type: ignore[assignment]
         (
             re.compile(r"^tinyint", re.IGNORECASE),
             TINYINT(),
