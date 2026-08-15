@@ -856,6 +856,7 @@ function DatasourceEditor({
       const {
         certified_by: certifiedByMetric,
         certification_details: certificationDetails,
+        warning_markdown: warningMarkdownMetric,
       } = metric;
       const {
         certification: {
@@ -867,7 +868,7 @@ function DatasourceEditor({
       return {
         ...metric,
         certification_details: certificationDetails || details,
-        warning_markdown: warningMarkdown || '',
+        warning_markdown: warningMarkdownMetric || warningMarkdown || '',
         certified_by: certifiedBy || certifiedByMetric,
       };
     }),
